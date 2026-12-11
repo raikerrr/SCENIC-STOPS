@@ -36,13 +36,23 @@ export default function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-slate-900/10 bg-white/75 backdrop-blur-xl dark:border-white/10 dark:bg-obsidian/80">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <Link to="/" className="flex items-center gap-2.5 text-lg font-black tracking-tight text-slate-900 dark:text-white">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 text-obsidian shadow-md shadow-emerald-500/20">
-              <Compass className="h-5 w-5" />
-            </span>
-            ScenicStops
-          </Link>
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3.5">
+          <div className="flex items-center gap-3">
+            <Link to="/" className="flex items-center gap-2.5 text-lg font-black tracking-tight text-slate-900 dark:text-white">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 text-obsidian shadow-md shadow-emerald-500/20">
+                <Compass className="h-5 w-5" />
+              </span>
+              <span>ScenicStops</span>
+            </Link>
+            <a
+              href="https://raiker-portfolio.vercel.app"
+              target="_blank"
+              rel="noreferrer"
+              className="hidden rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 transition hover:border-emerald-500/50 dark:text-emerald-300 sm:inline-block"
+            >
+              Made by Shashank Raiker
+            </a>
+          </div>
 
           <nav className="flex items-center gap-3 sm:gap-5">
             <Link to="/create" className="text-xs font-bold text-slate-700 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400 sm:text-sm">

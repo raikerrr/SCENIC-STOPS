@@ -2,6 +2,7 @@ import React from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "./context/ThemeContext";
 import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 import Home from "./pages/Home";
 import CreateTrip from "./pages/CreateTrip";
 import TripView from "./pages/TripView";
@@ -33,13 +34,18 @@ export default function App() {
     <ErrorBoundary>
       <ThemeProvider>
         <BrowserRouter>
-          <Navbar />
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/create" element={<CreateTrip />} />
-            <Route path="/trip/:tripId" element={<TripView />} />
-            <Route path="/my-trips" element={<MyTrips />} />
-          </Routes>
+          <div className="flex min-h-screen flex-col">
+            <Navbar />
+            <main className="flex-1">
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/create" element={<CreateTrip />} />
+                <Route path="/trip/:tripId" element={<TripView />} />
+                <Route path="/my-trips" element={<MyTrips />} />
+              </Routes>
+            </main>
+            <Footer />
+          </div>
         </BrowserRouter>
       </ThemeProvider>
     </ErrorBoundary>
