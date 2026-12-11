@@ -6,11 +6,21 @@ import { MapPin, Navigation, Sparkles } from "lucide-react";
 import { generateScenicRouteTrip } from "../services/aiPlanner";
 import { auth, db } from "../services/firebase";
 
+function withTimeout(promise, ms = 6000) {
+  return Promise.race([
+    promise,
+    new Promise((_, reject) =>
+      setTimeout(() => reject(new Error("Firestore save timed out")), ms)
+    ),
+  ]);
+}
+
 export default function CreateTrip() {
   const navigate = useNavigate();
   const location = useLocation();
   const autoTriggeredRef = useRef(false);
   const [loading, setLoading] = useState(false);
+  const [statusText, setStatusText] = useState("");
   const [form, setForm] = useState({
     origin: "",
     destination: "",
@@ -22,21 +32,38 @@ export default function CreateTrip() {
 
   const runGeneration = async (payload) => {
     setLoading(true);
+    setStatusText("Charting scenic waypoints along your corridor...");
     try {
       const tripData = await generateScenicRouteTrip(payload);
-      const docRef = await addDoc(collection(db, "trips"), {
+      const record = {
         ...payload,
         tripData,
         userId: auth.currentUser?.uid || "guest",
         userEmail: auth.currentUser?.email || "guest",
-        createdAt: serverTimestamp(),
-      });
-      navigate(`/trip/${docRef.id}`);
+      };
+
+      setStatusText("Saving route & launching interactive map...");
+      try {
+        const docRef = await withTimeout(
+          addDoc(collection(db, "trips"), {
+            ...record,
+            createdAt: serverTimestamp(),
+          }),
+          6000
+        );
+        navigate(`/trip/${docRef.id}`);
+      } catch (dbErr) {
+        console.warn("Firestore unavailable or rules unpublished, opening local session:", dbErr);
+        const localId = `local-${Date.now()}`;
+        localStorage.setItem(`scenic_trip_${localId}`, JSON.stringify(record));
+        navigate(`/trip/${localId}`, { state: { tripRecord: record } });
+      }
     } catch (error) {
       console.error("Trip creation error:", error);
-      alert("Error generating route. Verify your VITE_GEMINI_API_KEY and Firebase config in .env.");
+      alert("Could not generate route: " + (error?.message || "Unknown error"));
     } finally {
       setLoading(false);
+      setStatusText("");
     }
   };
 
@@ -161,7 +188,7 @@ export default function CreateTrip() {
           className="mt-8 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 py-3.5 text-sm font-bold text-obsidian shadow-lg shadow-emerald-500/25 transition hover:brightness-110 disabled:opacity-60"
         >
           <Sparkles className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
-          {loading ? "Charting Scenic Stops Along Your Route..." : "Generate Interactive Route & Map"}
+          {loading ? statusText || "Charting Scenic Stops..." : "Generate Interactive Route & Map"}
         </button>
       </motion.form>
     </div>

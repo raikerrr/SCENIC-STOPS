@@ -1,25 +1,47 @@
-﻿import { BrowserRouter, Routes, Route } from "react-router-dom";
+import React from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "./context/ThemeContext";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import CreateTrip from "./pages/CreateTrip";
-import ViewTrip from "./pages/ViewTrip";
+import TripView from "./pages/TripView";
 import MyTrips from "./pages/MyTrips";
+
+class ErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { error: null };
+  }
+  static getDerivedStateFromError(error) {
+    return { error };
+  }
+  render() {
+    if (this.state.error) {
+      return (
+        <div style={{ padding: 32, fontFamily: "monospace", color: "#ef4444", background: "#090d16", minHeight: "100vh" }}>
+          <h2>ScenicStops Runtime Error</h2>
+          <pre style={{ whiteSpace: "pre-wrap" }}>{String(this.state.error?.stack || this.state.error)}</pre>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 
 export default function App() {
   return (
-    <ThemeProvider>
-      <BrowserRouter>
-        <div className="min-h-screen bg-alabaster text-slate-900 transition-colors duration-300 dark:bg-obsidian dark:text-slate-100">
+    <ErrorBoundary>
+      <ThemeProvider>
+        <BrowserRouter>
           <Navbar />
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/create" element={<CreateTrip />} />
-            <Route path="/trip/:tripId" element={<ViewTrip />} />
+            <Route path="/trip/:tripId" element={<TripView />} />
             <Route path="/my-trips" element={<MyTrips />} />
           </Routes>
-        </div>
-      </BrowserRouter>
-    </ThemeProvider>
+        </BrowserRouter>
+      </ThemeProvider>
+    </ErrorBoundary>
   );
 }

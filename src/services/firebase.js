@@ -1,12 +1,6 @@
-﻿import { initializeApp } from "firebase/app";
-import {
-  getAuth,
-  GoogleAuthProvider,
-  signInWithPopup,
-  signInAnonymously,
-  signOut,
-} from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
+import { initializeApp } from "firebase/app";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInAnonymously, signOut } from "firebase/auth";
+import { initializeFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -19,10 +13,11 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
-export const db = getFirestore(app);
 export const googleProvider = new GoogleAuthProvider();
-googleProvider.setCustomParameters({ prompt: "select_account" });
+export const db = initializeFirestore(app, {
+  experimentalForceLongPolling: true,
+});
 
-export const signInWithGoogle = () => signInWithPopup(auth, googleProvider);
-export const signInAsGuest = () => signInAnonymously(auth);
-export const logOut = () => signOut(auth);
+export const loginWithGoogle = () => signInWithPopup(auth, googleProvider);
+export const loginAsGuest = () => signInAnonymously(auth);
+export const logoutUser = () => signOut(auth);
