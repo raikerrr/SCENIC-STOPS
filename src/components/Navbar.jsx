@@ -44,14 +44,16 @@ export default function Navbar() {
               </span>
               <span>ScenicStops</span>
             </Link>
-            <a
-              href="https://raiker-portfolio.vercel.app"
-              target="_blank"
-              rel="noreferrer"
-              className="hidden rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 transition hover:border-emerald-500/50 dark:text-emerald-300 sm:inline-block"
-            >
-              Made by Shashank Raiker
-            </a>
+
+            <span className="hidden items-center gap-2 rounded-full border border-emerald-500/25 bg-gradient-to-r from-emerald-500/10 via-cyan-500/10 to-emerald-500/10 px-3 py-1 text-[11px] font-medium tracking-wide text-slate-700 shadow-sm backdrop-blur-md dark:text-slate-300 sm:inline-flex">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+              <span>
+                Made by{" "}
+                <strong className="bg-gradient-to-r from-emerald-500 to-cyan-400 bg-clip-text font-extrabold text-transparent">
+                  Shashank Raiker
+                </strong>
+              </span>
+            </span>
           </div>
 
           <nav className="flex items-center gap-3 sm:gap-5">
